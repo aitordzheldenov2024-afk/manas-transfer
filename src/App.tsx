@@ -32,20 +32,23 @@ function getDefaultDate(): string {
 
 export default function App() {
   const [lang, setLang] = useState<Language>('en');
-  const [formData, setFormData] = useState<BookingFormData>(() => ({
-    destinationId: 'bishkek',
-    dropoffText: DESTINATIONS[0].label.en,
-    hotelAddress: '',
-    isReversed: false,
-    vehicleId: 'economy',
-    date: getDefaultDate(),
-    time: '14:30',
-    flightNumber: '',
-    meetWithSign: true,
-    childSeatCount: 0,
-    passengerName: '',
-    contact: '',
-  }));
+  const [formData, setFormData] = useState<BookingFormData>(() => {
+    const defaultDest = DESTINATIONS.find((d) => d.id === 'bishkek') ?? DESTINATIONS[0];
+    return {
+      destinationId: defaultDest.id,
+      dropoffText: defaultDest.label.en,
+      hotelAddress: '',
+      isReversed: false,
+      vehicleId: 'economy',
+      date: getDefaultDate(),
+      time: '14:30',
+      flightNumber: '',
+      meetWithSign: true,
+      childSeatCount: 0,
+      passengerName: '',
+      contact: '',
+    };
+  });
 
   const [vehicleHighlighted, setVehicleHighlighted] = useState(false);
   const [confirmedBooking, setConfirmedBooking] = useState<ConfirmedBooking | null>(null);

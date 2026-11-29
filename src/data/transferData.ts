@@ -313,6 +313,60 @@ export const FLEET_VEHICLES: FleetVehicle[] = [
 
 export const DESTINATIONS: Destination[] = [
   {
+    id: 'kochkor',
+    label: {
+      en: 'Kochkor',
+      ru: 'Кочкор',
+    },
+    shortLabel: {
+      en: 'Kochkor',
+      ru: 'Кочкор',
+    },
+    regionNote: {
+      en: 'Naryn Region',
+      ru: 'Нарынская область',
+    },
+    distanceKm: 240,
+    duration: { en: '4.5–5 h', ru: '4.5–5 ч' },
+    multiplier: 3.8,
+  },
+  {
+    id: 'kyzart',
+    label: {
+      en: 'Kyzart',
+      ru: 'Кызарт',
+    },
+    shortLabel: {
+      en: 'Kyzart',
+      ru: 'Кызарт',
+    },
+    regionNote: {
+      en: 'Naryn Region',
+      ru: 'Нарынская область',
+    },
+    distanceKm: 295,
+    duration: { en: '6–6.5 h', ru: '6–6.5 ч' },
+    multiplier: 4.6,
+  },
+  {
+    id: 'naryn',
+    label: {
+      en: 'Naryn',
+      ru: 'Нарын',
+    },
+    shortLabel: {
+      en: 'Naryn',
+      ru: 'Нарын',
+    },
+    regionNote: {
+      en: 'Naryn Region',
+      ru: 'Нарынская область',
+    },
+    distanceKm: 380,
+    duration: { en: '7–8 h', ru: '7–8 ч' },
+    multiplier: 5.4,
+  },
+  {
     id: 'bishkek',
     label: {
       en: 'Bishkek (City Center & Hotels)',
@@ -644,6 +698,15 @@ export function inferDestinationIdFromText(rawText: string): string {
   const text = rawText.trim().toLowerCase();
   if (!text) return 'bishkek';
 
+  if (text.includes('kochkor') || text.includes('кочкор')) {
+    return 'kochkor';
+  }
+  if (text.includes('kyzart') || text.includes('кызарт')) {
+    return 'kyzart';
+  }
+  if (text.includes('naryn') || text.includes('нарын')) {
+    return 'naryn';
+  }
   if (text.includes('karakol') || text.includes('каракол')) {
     return 'karakol';
   }
